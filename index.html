@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rook - AI models that run on your own PC</title>
+<meta name="description" content="Rook is a small AI studio. Download our local models, or get Lagentic, a free coding agent that runs them on your own PC.">
+<meta name="theme-color" content="#48a7f8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rook - AI models that run on your own PC">
+<meta property="og:description" content="Local AI models, and Lagentic, a free coding agent that runs them on your own PC.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/375169246">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <a class="logo" href="#top"><img src="assets/favicon.png" alt="" width="36" height="36">Rook</a>
+  <nav aria-label="Main">
+    <a href="#models">Models</a>
+    <a href="#lagentic">Lagentic</a>
+    <a href="https://github.com/locallyrook">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>AI models that run on your own PC.</h1>
+    <div>
+      <p>Rook is a small AI studio. Pick a model below, or get Lagentic, our free coding agent.</p>
+      <a class="button" href="https://github.com/locallyrook/lagentic/releases/latest">Download Lagentic</a>
+    </div>
+  </section>
+
+  <section class="models" id="models" aria-label="Models">
+    <fieldset class="board">
+      <legend>Choose a model, smallest to largest</legend>
+      <svg viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pale" d="M0 100 35 0H121L100 100zM200 100 207 0H293L300 100zM400 100 379 0H465L500 100z"/>
+        <path class="deep" d="M100 100 121 0H207L200 100zM300 100 293 0H379L400 100z"/>
+      </svg>
+      <img class="rook" src="assets/rook.webp" alt="" width="651" height="900">
+      <label><input type="radio" name="model" id="dropletto"><span><b>Dropletto</b> 20 MB</span></label>
+      <label><input type="radio" name="model" id="dropletto2"><span><b>Dropletto 2</b> 0.7 GB</span></label>
+      <label><input type="radio" name="model" id="etude" checked><span><b>Etude</b> 1.8 GB</span></label>
+      <label><input type="radio" name="model" id="canvas"><span><b>Canvas</b> 3.8 GB</span></label>
+      <label><input type="radio" name="model" id="sketch"><span><b>Sketch</b> 4.7 GB</span></label>
+    </fieldset>
+
+    <article class="wrap" data-model="dropletto">
+      <div>
+        <h2>Dropletto</h2>
+        <p>Our first model, trained from scratch in under 40 minutes on a six-core desktop CPU. It makes small talk and tells short stories. It often gets facts wrong, so treat it as a toy.</p>
+        <blockquote>
+          <p>“The dog and the dog were happy to have a friend. They played together and had a lot of fun. They had a happy day.”</p>
+          <footer>Dropletto, asked for a story about a little dog</footer>
+        </blockquote>
+        <a class="button" href="https://huggingface.co/rookaifr/dropletto">View on Hugging Face</a>
+      </div>
+      <div>
+        <dl>
+          <dt>Built on</dt><dd>Nothing. We trained it from zero.</dd>
+          <dt>Size</dt><dd>5 million parameters, 20 MB</dd>
+          <dt>Runs on</dt><dd>CPU, with Python 3.10 or newer</dd>
+          <dt>License</dt><dd>MIT</dd>
+        </dl>
+        <h3>Run it yourself</h3>
+        <pre tabindex="0"><code>hf download rookaifr/dropletto --local-dir Dropletto
+cd Dropletto
+python -m pip install -r requirements.txt
+python scripts/sample.py --chat</code></pre>
+        <p class="note">Needs the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a>.</p>
+      </div>
+    </article>
+
+    <article class="wrap" data-model="dropletto2">
+      <div>
+        <h2>Dropletto 2</h2>
+        <p>The Dropletto that can hold a conversation. It gives SmolLM2 360M a personality through a prompt, with friendly, brief and storyteller styles. We did no extra training.</p>
+        <a class="button" href="https://huggingface.co/rookaifr/dropletto2">View on Hugging Face</a>
+      </div>
+      <div>
+        <dl>
+          <dt>Built on</dt><dd><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct">SmolLM2 360M Instruct</a> by Hugging Face</dd>
+          <dt>Size</dt><dd>362 million parameters, about 0.7 GB, downloaded on first run</dd>
+          <dt>Runs on</dt><dd>CPU, with Python 3.10 or newer and about 2 GB of free RAM</dd>
+          <dt>License</dt><dd>Apache 2.0 for the model, MIT for the app code</dd>
+        </dl>
+        <h3>Run it yourself</h3>
+        <pre tabindex="0"><code>hf download rookaifr/dropletto2 --local-dir Dropletto2
+cd Dropletto2
+python -m pip install -r requirements.txt
+python scripts/chat.py</code></pre>
+        <p class="note">Needs the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a>.</p>
+      </div>
+    </article>
+
+    <article class="wrap" data-model="etude">
+      <div>
+        <h2>Etude</h2>
+        <p>The smallest model Lagentic runs. Etude is Liquid AI’s LFM3 1.7B with our name and system prompt. The weights are unchanged. Check its facts and code before you rely on them.</p>
+        <a class="button" href="https://huggingface.co/rookaifr/etude">View on Hugging Face</a>
+      </div>
+      <div>
+        <dl>
+          <dt>Built on</dt><dd><a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3 1.7B</a> by Liquid AI</dd>
+          <dt>Size</dt><dd>1.7 billion parameters, 1.8 GB</dd>
+          <dt>Runs on</dt><dd>Lagentic, its own Windows launcher, or a llama.cpp client that supports LFM3</dd>
+          <dt>License</dt><dd><a href="https://huggingface.co/rookaifr/etude/blob/main/LICENSE.txt">LFM Open License 1.0</a>. No commercial use for companies with $10 million or more in annual revenue.</dd>
+        </dl>
+        <h3>Run it yourself</h3>
+        <pre tabindex="0"><code>hf download rookaifr/etude --local-dir Etude
+cd Etude
+.\Etude.cmd</code></pre>
+        <p class="note">For PowerShell on Windows. Needs the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a>.</p>
+      </div>
+    </article>
+
+    <article class="wrap" data-model="canvas">
+      <div>
+        <h2>Canvas</h2>
+        <p>Friendly, concise coding help from a 27B model that fits in 3.8 GB. Canvas is Prism ML’s Bonsai 27B with our system prompt. The weights are unchanged.</p>
+        <a class="button" href="https://huggingface.co/rookaifr/canvas">View on Hugging Face</a>
+      </div>
+      <div>
+        <dl>
+          <dt>Built on</dt><dd><a href="https://huggingface.co/prism-ml/Bonsai-27B-gguf">Bonsai 27B</a> by Prism ML, based on Qwen3.6-27B</dd>
+          <dt>Size</dt><dd>27 billion parameters, 3.8 GB</dd>
+          <dt>Runs on</dt><dd>Lagentic, or its own launcher on Windows with an NVIDIA GPU</dd>
+          <dt>License</dt><dd>Apache 2.0</dd>
+        </dl>
+        <h3>Run it yourself</h3>
+        <pre tabindex="0"><code>hf download rookaifr/canvas --local-dir Canvas
+cd Canvas
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1
+.\Canvas.cmd</code></pre>
+        <p class="note">For PowerShell on Windows. Needs the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a>.</p>
+      </div>
+    </article>
+
+    <article class="wrap" data-model="sketch">
+      <div>
+        <h2>Sketch</h2>
+        <p>A coding model with a light touch-up. We retuned a small part of Qwen2.5-Coder 7B’s output layer on 28 short examples. That is too little to claim it codes better than the original, so review what it writes.</p>
+        <a class="button" href="https://huggingface.co/rookaifr/Sketch-7B-v1-GGUF">View on Hugging Face</a>
+      </div>
+      <div>
+        <dl>
+          <dt>Built on</dt><dd><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct">Qwen2.5-Coder 7B Instruct</a> by Qwen</dd>
+          <dt>Size</dt><dd>7 billion parameters, 4.7 GB</dd>
+          <dt>Runs on</dt><dd>Lagentic, or a llama.cpp client with the Qwen chat template</dd>
+          <dt>License</dt><dd>Apache 2.0</dd>
+        </dl>
+        <h3>Download the file</h3>
+        <pre tabindex="0"><code>hf download rookaifr/Sketch-7B-v1-GGUF --local-dir Sketch</code></pre>
+        <p class="note">Needs the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face CLI</a>.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="lagentic" id="lagentic">
+    <div class="wrap">
+      <h2>Lagentic is a coding agent that asks first.</h2>
+      <p class="lead">It reads your project, suggests changes and runs commands, using Etude, Canvas or Sketch on your own PC. Free and open source.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/locallyrook/lagentic/releases/latest">Download Lagentic</a>
+        <a href="https://github.com/locallyrook/lagentic">Source on GitHub</a>
+      </p>
+      <figure>
+        <img src="assets/lagentic.webp" width="1240" height="800" loading="lazy" alt="Lagentic on Windows. A chat thread lists the files it read, edited and created, next to a panel showing each change as a diff.">
+        <figcaption>Example thread with a scripted reply.</figcaption>
+      </figure>
+      <div class="facts">
+        <div><h3>You approve every change</h3><p>It asks before it edits a file or runs a command. Approved commands run with your full user permissions, so read them first.</p></div>
+        <div><h3>Your models stay local</h3><p>Lagentic itself goes online only for the model list, model downloads and the llama.cpp runtime.</p></div>
+        <div><h3>What you need</h3><p>64-bit Windows 10 or 11, and a GPU with Vulkan support.</p></div>
+        <div><h3>Before you start</h3><p>The installer isn’t code-signed, so SmartScreen may warn you. Choose More info, then Run anyway. There is no undo, so use git.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p class="motto">peak peakity peak models for u twin</p>
+    <nav aria-label="Rook elsewhere">
+      <a href="https://huggingface.co/rookaifr">Hugging Face</a>
+      <a href="https://github.com/locallyrook">GitHub</a>
+      <a href="mailto:rook@aster.cx">rook@aster.cx</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
