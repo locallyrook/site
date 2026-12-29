@@ -1,0 +1,5 @@
+.remember
+.vercel
+.env*
+.gitignore
+.vercelignore
