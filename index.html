@@ -21,6 +21,7 @@
   <nav aria-label="Main">
     <a href="#models">Models</a>
     <a href="#lagentic">Lagentic</a>
+    <a href="#faq">FAQ</a>
     <a href="https://github.com/locallyrook">GitHub</a>
   </nav>
 </header>
@@ -160,6 +161,19 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1
     </article>
   </section>
 
+  <section class="pick" id="pick">
+    <div class="wrap">
+      <h2>Not sure which one?</h2>
+      <ul>
+        <li><a href="#models" data-pick="canvas"><b>Canvas</b><span>You want help with code. Its prompt is written for short, friendly coding answers.</span></a></li>
+        <li><a href="#models" data-pick="etude"><b>Etude</b><span>You want the smallest download that works in Lagentic.</span></a></li>
+        <li><a href="#models" data-pick="sketch"><b>Sketch</b><span>You already use a llama.cpp app and want a Qwen coding model to load in it.</span></a></li>
+        <li><a href="#models" data-pick="dropletto2"><b>Dropletto 2</b><span>You have no graphics card and just want to chat.</span></a></li>
+        <li><a href="#models" data-pick="dropletto"><b>Dropletto</b><span>You want to see how a language model is made. The training code and data are all there.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="lagentic" id="lagentic">
     <div class="wrap">
       <h2>Lagentic is a coding agent that asks first.</h2>
@@ -172,11 +186,45 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1
         <img src="assets/lagentic.webp" width="1240" height="800" loading="lazy" alt="Lagentic on Windows. A chat thread lists the files it read, edited and created, next to a panel showing each change as a diff.">
         <figcaption>Example thread with a scripted reply.</figcaption>
       </figure>
+      <h3 class="sub">From download to first change</h3>
+      <ol class="steps">
+        <li><b>Install it</b>Run the setup file from the latest release. It doesn’t need administrator rights.</li>
+        <li><b>Choose a model</b>Lagentic looks for models you already have, or downloads one for you.</li>
+        <li><b>Open a project</b>Pick the folder you want to work in, then describe a change or ask about the code.</li>
+        <li><b>Review the changes</b>Approve each edit and command as it comes up, and read the diffs in the side panel.</li>
+      </ol>
       <div class="facts">
         <div><h3>You approve every change</h3><p>It asks before it edits a file or runs a command. Approved commands run with your full user permissions, so read them first.</p></div>
         <div><h3>Your models stay local</h3><p>Lagentic itself goes online only for the model list, model downloads and the llama.cpp runtime.</p></div>
         <div><h3>What you need</h3><p>64-bit Windows 10 or 11, and a GPU with Vulkan support.</p></div>
         <div><h3>Before you start</h3><p>The installer isn’t code-signed, so SmartScreen may warn you. Choose More info, then Run anyway. There is no undo, so use git.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <h2>Five models and an app in one December.</h2>
+      <ol>
+        <li><time datetime="2026-12-05">Dec 5</time><b>Dropletto</b>Our first model, trained from scratch on a desktop CPU.</li>
+        <li><time datetime="2026-12-07">Dec 7</time><b>Dropletto 2</b>Same name, new approach: a pretrained model that can hold a conversation.</li>
+        <li><time datetime="2026-12-27">Dec 27</time><b>Sketch and Canvas</b>Two coding models on the same day.</li>
+        <li><time datetime="2026-12-29">Dec 29</time><b>Etude and Lagentic</b>Our smallest Lagentic model, and the app itself.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div>
+        <details open><summary>Is it free?</summary><p>Yes, every model and Lagentic are free to download. Each model has its own license. Etude’s doesn’t cover commercial use by companies with $10 million or more in annual revenue.</p></details>
+        <details><summary>Do my chats leave my PC?</summary><p>Not when you use Lagentic. The model runs on your own machine, and Lagentic goes online only for the model list, model downloads and the llama.cpp runtime. Commands you approve can still use the internet.</p></details>
+        <details><summary>Did Rook train these models?</summary><p>We trained Dropletto from scratch and retuned a small part of Sketch. Dropletto 2, Etude and Canvas are other teams’ models with our prompts, and their weights are unchanged. Each model above names what it’s built on.</p></details>
+        <details><summary>Does Lagentic work on Mac or Linux?</summary><p>The installer is for 64-bit Windows 10 and 11 only. On other systems, you can load the model files in a llama.cpp app that supports them.</p></details>
+        <details><summary>Will it keep using my memory?</summary><p>Lagentic loads one model at a time. The model leaves memory after 5 idle minutes, when you press Unload, or when you close the app.</p></details>
+        <details><summary>Can Lagentic run other people’s models?</summary><p>Not from the app itself, but the code is open source under the MIT license. Change <code>OWNER</code> and <code>EXCLUDED</code> in <code>src/models.rs</code>, then build your own copy.</p></details>
+        <details><summary>Can I trust the answers?</summary><p>Check them. These are small models and they make mistakes, so review facts and code before you rely on them.</p></details>
       </div>
     </div>
   </section>
@@ -193,5 +241,6 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1
   </div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

@@ -101,11 +101,52 @@ figcaption { margin-top: 12px; font-size: 15px; color: #a9b8cf; }
 .facts h3 { font-size: 21px; }
 .facts p { margin-top: 6px; max-width: 34em; color: #d3deee; }
 
+.sub { margin-top: clamp(40px, 5vw, 64px); font-size: 28px; font-stretch: 112%; line-height: 1.15; }
+.steps, .story ol, .pick ul { list-style: none; margin: 0; padding: 0; }
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; margin-top: 24px; color: #d3deee; }
+.steps li { counter-increment: step; }
+.steps b { display: block; margin-bottom: 4px; font-size: 19px; color: #fff; }
+.steps b::before { content: counter(step) ". "; color: var(--glow); }
+
+.pick, .faq { padding-block: clamp(56px, 8vw, 104px); }
+.pick { background: #fff; }
+.pick h2, .story h2, .faq h2 { font-size: clamp(34px, 4.4vw, 60px); }
+.pick ul { margin-top: clamp(24px, 3vw, 40px); }
+.pick li + li { border-top: 1px solid #cfd9e6; }
+.pick li a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 4px 32px; align-items: baseline; padding-block: 18px; text-decoration: none; }
+.pick b { font-size: clamp(23px, 2.4vw, 32px); font-stretch: 118%; line-height: 1.15; color: var(--deep); }
+.pick span { font-size: 19px; }
+.pick li a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.story { background: var(--deep); color: #fff; padding-block: clamp(56px, 8vw, 104px); }
+.story h2 { max-width: 14em; }
+.story ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: clamp(32px, 4vw, 56px); }
+.story time { display: block; margin-bottom: 10px; font-size: clamp(30px, 3.2vw, 44px); font-weight: 800; font-stretch: 112%; line-height: 1.1; letter-spacing: -.02em; }
+.story b { display: block; font-size: 19px; }
+
+.faq { background: var(--pale); }
+.faq .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 32px; align-items: start; }
+.faq details + details { border-top: 1px solid #cfd9e6; }
+.faq summary { padding-block: 16px; font-size: 20px; font-weight: 700; cursor: pointer; }
+.faq summary:hover { color: var(--deep); }
+.faq details p { padding-bottom: 20px; max-width: 38em; }
+.faq details code { font: 15px ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
+
+.cmd { position: relative; }
+.cmd button { position: absolute; top: 8px; right: 8px; padding: 7px 12px; border: 0; border-radius: var(--radius); background: #26385c; color: #fff; font: 600 14px/1.2 Archivo, system-ui, sans-serif; cursor: pointer; }
+.cmd button:hover { background: var(--deep); }
+.cmd button:focus-visible { outline-color: var(--glow); }
+.cmd pre { padding-top: 48px; }
+
+.lost { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 20px; }
+.lost h1 { font-size: clamp(36px, 6vw, 80px); }
+
 .end { padding-block: clamp(56px, 8vw, 104px) 40px; }
 .motto { font-size: clamp(36px, 6.6vw, 96px); max-width: 11em; margin-bottom: clamp(32px, 5vw, 64px); }
 
 @media (max-width: 800px) {
-  .hero, article, .facts { grid-template-columns: minmax(0, 1fr); }
+  .hero, article, .facts, .pick li a, .faq .wrap { grid-template-columns: minmax(0, 1fr); }
+  .steps, .story ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { gap: 18px; padding-block: 16px 20px; }
   .board { --size: 35cqw; --face: 66px; }
   .board span { padding-block: 12px; }
@@ -113,7 +154,8 @@ figcaption { margin-top: 12px; font-size: 15px; color: #a9b8cf; }
 }
 @media (max-width: 420px) {
   .logo { font-size: 19px; gap: 4px; }
-  header nav { font-size: 15px; gap: 12px; }
+  header nav { font-size: 14px; gap: 10px; flex-wrap: nowrap; }
+  .steps, .story ol { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .rook { transition: transform .55s cubic-bezier(.3, .9, .25, 1); }
